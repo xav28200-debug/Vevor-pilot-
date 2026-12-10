@@ -35,8 +35,8 @@ jobs:
           fi
           chmod +x ./gradlew
 
-      - name: Create local.properties
-        run: echo "sdk.dir=/home/runner/android-sdk" > local.properties
+      
+        
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug
