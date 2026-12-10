@@ -21,9 +21,15 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Create Gradle wrapper and build debug APK
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
+
+      - name: Build Debug APK
         run: |
-          gradle wrapper --gradle-version 8.9
+          if [ ! -f ./gradlew ]; then
+            gradle wrapper --gradle-version 8.9
+          fi
+          chmod +x ./gradlew
           ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK artifact
