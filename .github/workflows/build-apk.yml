@@ -39,7 +39,7 @@ jobs:
         
 
       - name: Build Debug APK
-        run: ​./gradlew assembleDebug -Pandroid.sdk.dir=/home/runner/android-sdk
+        run: ​gradle assembleDebug -Pandroid.sdk.dir=/home/runner/android-sdk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
