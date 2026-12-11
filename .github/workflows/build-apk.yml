@@ -41,7 +41,8 @@ jobs:
         run: echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
 
       - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace --info
+        run :         gradle assembleDebug --stacktrace --info --full-stacktrace
+
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
